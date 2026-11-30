@@ -1,6 +1,28 @@
-# 某刻 · 校园情境社交 MVP
+# 某刻 · 校园情境社交
 
-一个用于验证“浏览地点 → 共鸣 → 回声 → 发布 → 回访”闭环的 Web 原型。
+基于华中科技大学地图的校园 AI 社交软件。围绕熟悉的校园地点记录生活，
+通过匿名片段、共鸣和回声发现同伴，再自主决定是否展开交流。
+
+主仓库：[华科 GitLab](https://git.hust.edu.cn/whogenius/HUSTmomentfocus/-/tree/main)。
+
+## 文档导航
+
+| 内容 | 文档 |
+| --- | --- |
+| 浏览、发布、回应与个人记录 | [使用指南](docs/USER_GUIDE.md) |
+| 参与开发与提交检查 | [贡献指南](CONTRIBUTING.md) |
+| 功能与版本变化 | [更新日志](CHANGELOG.md) |
+| 问题修复与验证入口 | [问题处理索引](docs/ISSUE_LOG.md) |
+| 部署、备份与恢复 | [部署说明](deploy/README.md)、[Oracle 部署](deploy/ORACLE_FREE.md) |
+| 运营、数据维护与上线记录 | [运营说明](docs/OPERATIONS.md)、[上线验证](docs/LAUNCH_TODO.md) |
+| 使用授权与资源来源 | [MIT 许可证](LICENSE)、[第三方说明](THIRD_PARTY_NOTICES.md) |
+
+获取源码：
+
+```powershell
+git clone https://git.hust.edu.cn/whogenius/HUSTmomentfocus.git
+cd HUSTmomentfocus
+```
 
 ## 技术结构
 
@@ -132,7 +154,9 @@ npm.cmd run typecheck
 npm.cmd run build
 ```
 
-首次运行按前面的步骤创建虚拟环境。GitHub Actions 同样运行后端测试、前端类型检查和生产构建。
+首次运行按前面的步骤创建虚拟环境。GitLab CI 和 GitHub Actions 均配置后端测试、
+前端类型检查和生产构建。GitLab 构建任务保留 `frontend/dist/` 作为可下载产物。
+在 GitLab 项目设置中启用可用的 Runner 后，提交与合并请求会触发检查。
 
 测试分两层，改内容把关时先跑快的那个：`tests/test_moderation.py` 是纯函数测试，毫秒级、不碰数据库；其余文件走 `TestClient`，约 10 秒。加词表规则的做法见 `backend/app/moderation.py` 顶部的「加词的纪律」。
 
