@@ -26,7 +26,7 @@ npm run dev
 ```
 
 浏览器访问 `http://127.0.0.1:5173`。邮箱、AI、管理员和受邀学号设置见
-[README](README.md)；部署见 [deploy/README.md](deploy/README.md)。
+[开发与运行手册](docs/DEVELOPMENT.md)；部署见 [deploy/README.md](deploy/README.md)。
 
 ## 提出问题与功能建议
 
